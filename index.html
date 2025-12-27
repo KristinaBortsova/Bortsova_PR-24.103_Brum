@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Доставка еды из лучших ресторанов города. Быстро, вкусно, удобно.">
+    <title>Brum — Доставка еды</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts: Mulish -->
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="images/logo.jpg">
+    <link rel="icon" type="image/jpg" href="images/logo.jpg">
+    <!-- Тема -->
+    <script src="js/theme.js"></script>
+    
+    <!-- Tailwind конфиг -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4E8742',
+                        'primary-dark': '#114807',
+                        'primary-light': '#9AC692',
+                        'secondary': '#5D7958',
+                        'accent': '#0A2B04',
+                        'white': '#FFFFFF',
+                        'black': '#000000',
+                    },
+                    fontFamily: {
+                        'mulish': ['Mulish', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Mulish', sans-serif;
+        }
+        
+        .shadow-text {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .dark {
+            background-color: #0A2B04;
+            color: #FFFFFF;
+        }
+        
+        .dark .bg-primary {
+            background-color: #114807 !important;
+        }
+        
+        .dark .text-primary-dark {
+            color: #9AC692;
+        }
+    </style>
+</head>
+<body class="bg-white text-black min-h-screen">
+    <!-- ШАПКА -->
+    <header class="text-white py-6 shadow-lg sticky top-0 z-50" 
+        style="background: linear-gradient(135deg, #4E8742 0%,  #114807 100%);">
+        <nav class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+               <img src="images/logo.jpg" alt="Brum" class="h-10 w-12 rounded-full">
+                <a href="index.html" class="text-3xl font-bold tracking-wider">Brum</a>
+            </div>
+            <div class="flex items-center space-x-8">
+                <a href="#home" class="text-xl hover:text-primary-light transition-colors border-b-2 border-transparent hover:border-primary-light">Главная</a>
+                <a href="#restaurants" class="text-xl hover:text-primary-light transition-colors border-b-2 border-transparent hover:border-primary-light">Рестораны</a>
+                <a href="#promotions" class="text-xl hover:text-primary-light transition-colors border-b-2 border-transparent hover:border-primary-light">Акции</a>
+                <a href="#delivery" class="text-xl hover:text-primary-light transition-colors border-b-2 border-transparent hover:border-primary-light">Доставка</a>
+                <a href="pages/login.html" class="text-xl hover:text-primary-light transition-colors border-b-2 border-transparent hover:border-primary-light">Вход</a>
+                <a href="pages/register.html" class="text-xl hover:text-primary-light transition-colors border-b-2 border-transparent hover:border-primary-light">Регистрация</a>
+                <a href="pages/busket.html" class="text-xl hover:text-primary-light transition-colors border-b-2 border-transparent hover:border-primary-light">Корзина</a>
+                
+                <!-- Кнопка темы -->
+                <button id="darkModeToggle" class="text-xl hover:text-primary-light transition-colors">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <!-- Профиль -->
+               <a href="pages/profile.html" class="flex items-center space-x-2 bg-primary-light text-black px-4 py-2 rounded-lg hover:bg-primary hover:text-white transition-all">
+               <i class="fas fa-user"></i>
+               <span id="profileName" style="color: #000000;">Гость</span>
+               </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- БАННЕР -->
+    <section id="home" class="relative h-[500px] w-full mb-16">
+        <img src="images/banner.jpg" alt="Доставка еды" class="w-full h-full object-cover brightness-75" 
+             onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(to right, #114807, #4E8742)'">
+        <div class="absolute top-1/2 transform -translate-y-1/2 left-16 max-w-lg">
+            <h1 class="text-5xl font-bold text-white mb-4 shadow-text">Доставка еды Brum</h1>
+            <p class="text-xl text-primary-light mb-8 shadow-text">Быстро, вкусно, прямо к вашей двери</p>
+            <a href="#restaurants" 
+               class="inline-block bg-white text-primary px-8 py-4 rounded-lg 
+                      font-bold text-xl hover:bg-primary-light hover:text-primary-dark 
+                      transition-all duration-300 transform hover:scale-105 shadow-lg">
+                Заказать сейчас
+            </a>
+        </div>
+    </section>
+
+    <!-- РЕСТОРАНЫ -->
+    <section id="restaurants" class="container mx-auto px-6 mb-16">
+        <h2 class="text-4xl font-bold text-primary-dark dark:text-primary-light mb-8 text-center">Наши рестораны</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Вкусно и точка -->
+            <div class="group bg-white dark:bg-primary-dark rounded-xl shadow-lg overflow-hidden">
+                <div class="transform transition-transform duration-300 group-hover:scale-[1.02]">
+                    <img src="images/vkusno.jpg" alt="Вкусно и точка" class="w-full h-56 object-cover"
+                         onerror="this.src='https://placehold.co/600x400/4E8742/FFFFFF?text=Вкусно+и+точка'">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white bg-primary px-3 py-1 rounded-lg inline-block mb-3">Вкусно и точка</h3>
+                        <div class="flex items-center mb-3">
+                            <span class="text-yellow-500">★★★★☆</span>
+                            <span class="ml-2 text-gray-600 dark:text-gray-300">4.3</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Бургеры, картофель фри, напитки</p>
+                        <div class="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                            <div><i class="far fa-clock mr-2"></i>30-40 мин</div>
+                            <div><i class="fas fa-truck mr-2"></i>150 ₽</div>
+                        </div>
+                        <button onclick="window.location.href='#restaurants'" class="w-full bg-primary hover:bg-primary-dark text-white font-semibold py-3 rounded-lg transition">
+                            Посмотреть меню
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Достоевский -->
+            <div class="group bg-white dark:bg-primary-dark rounded-xl shadow-lg overflow-hidden">
+                <div class="transform transition-transform duration-300 group-hover:scale-[1.02]">
+                    <img src="images/dostoevsky.jpg" alt="Достоевский" class="w-full h-56 object-cover"
+                         onerror="this.src='https://placehold.co/600x400/114807/FFFFFF?text=Достоевский'">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white bg-primary px-3 py-1 rounded-lg inline-block mb-3">Достоевский</h3>
+                        <div class="flex items-center mb-3">
+                            <span class="text-yellow-500">★★★★★</span>
+                            <span class="ml-2 text-gray-600 dark:text-gray-300">4.8</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Суши, роллы, японская кухня</p>
+                        <div class="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                            <div><i class="far fa-clock mr-2"></i>40-50 мин</div>
+                            <div><i class="fas fa-truck mr-2"></i>200 ₽</div>
+                        </div>
+                        <button onclick="window.location.href='#restaurants'" class="w-full bg-primary hover:bg-primary-dark text-white font-semibold py-3 rounded-lg transition">
+                            Посмотреть меню
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rostic's -->
+            <div class="group bg-white dark:bg-primary-dark rounded-xl shadow-lg overflow-hidden">
+                <div class="transform transition-transform duration-300 group-hover:scale-[1.02]">
+                    <img src="images/rostics.jpg" alt="Rostic's" class="w-full h-56 object-cover"
+                         onerror="this.src='https://placehold.co/600x400/5D7958/FFFFFF?text=Rostic%27s'">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white bg-primary px-3 py-1 rounded-lg inline-block mb-3">Rostic's</h3>
+                        <div class="flex items-center mb-3">
+                            <span class="text-yellow-500">★★★★☆</span>
+                            <span class="ml-2 text-gray-600 dark:text-gray-300">4.5</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Курица, картофель, бургеры</p>
+                        <div class="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                            <div><i class="far fa-clock mr-2"></i>25-35 мин</div>
+                            <div><i class="fas fa-truck mr-2"></i>120 ₽</div>
+                        </div>
+                        <button onclick="window.location.href='#restaurants'" class="w-full bg-primary hover:bg-primary-dark text-white font-semibold py-3 rounded-lg transition">
+                            Посмотреть меню
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Burger King -->
+            <div class="group bg-white dark:bg-primary-dark rounded-xl shadow-lg overflow-hidden">
+    <div class="transform transition-transform duration-300 group-hover:scale-[1.02]">
+        <img src="images/burgerk.jpg" alt="Burger King" class="w-full h-56 object-cover"
+                         onerror="this.src='https://placehold.co/600x400/0A2B04/FFFFFF?text=Burger+King'">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white bg-primary px-3 py-1 rounded-lg inline-block mb-3">Burger King</h3>
+                        <div class="flex items-center mb-3">
+                            <span class="text-yellow-500">★★★★☆</span>
+                            <span class="ml-2 text-gray-600 dark:text-gray-300">4.2</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Бургеры, картофель фри, напитки</p>
+                        <div class="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                            <div><i class="far fa-clock mr-2"></i>20-30 мин</div>
+                            <div><i class="fas fa-truck mr-2"></i>100 ₽</div>
+                        </div>
+                        <button onclick="window.location.href='#restaurants'" class="w-full bg-primary hover:bg-primary-dark text-white font-semibold py-3 rounded-lg transition">
+                            Посмотреть меню
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- АКЦИИ -->
+    <section id="promotions" class="bg-gray-50 dark:bg-accent py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-primary-dark dark:text-primary-light mb-8 text-center">Акции и скидки</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Акция 1 -->
+                <div class="bg-gradient-to-r from-primary-light to-primary rounded-xl p-6 text-white shadow-lg">
+                    <div class="text-4xl mb-4">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Скидка 20% на первый заказ</h3>
+                    <p class="mb-6">Зарегистрируйтесь и получите скидку 20%</p>
+                    <a href="pages/register.html" class="inline-block bg-white text-primary font-bold py-2 px-4 rounded-lg hover:bg-gray-100 transition">
+                        Получить
+                    </a>
+                </div>
+
+                <!-- Акция 2 -->
+                <div class="bg-gradient-to-r from-secondary to-primary-dark rounded-xl p-6 text-white shadow-lg">
+                    <div class="text-4xl mb-4">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Бесплатная доставка</h3>
+                    <p class="mb-6">При заказе от 1500 рублей</p>
+                    <button onclick="showDeliveryInfo()" class="bg-white text-primary-dark font-bold py-2 px-4 rounded-lg hover:bg-gray-100 transition">
+                        Условия
+                    </button>
+                </div>
+
+                <!-- Акция 3 -->
+                <div class="bg-gradient-to-r from-primary to-accent rounded-xl p-6 text-white shadow-lg">
+                    <div class="text-4xl mb-4">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Комбо со скидкой 25%</h3>
+                    <p class="mb-6">Специальные комбо от ресторанов</p>
+                    <button onclick="showComboInfo()" class="bg-white text-primary font-bold py-2 px-4 rounded-lg hover:bg-gray-100 transition">
+                        Смотреть
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ДОСТАВКА -->
+    <section id="delivery" class="py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-primary-dark dark:text-primary-light mb-8 text-center">Условия доставки</h2>
+            
+            <div class="max-w-4xl mx-auto bg-white dark:bg-primary-dark rounded-xl shadow-lg p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-primary mb-4">Информация о доставке</h3>
+                        <ul class="space-y-3 text-gray-700 dark:text-gray-300">
+                            <li><i class="fas fa-check text-primary mr-2"></i>Доставка по всему городу</li>
+                            <li><i class="fas fa-check text-primary mr-2"></i>Время: 30-50 минут</li>
+                            <li><i class="fas fa-check text-primary mr-2"></i>Минимальный заказ: 500 ₽</li>
+                            <li><i class="fas fa-check text-primary mr-2"></i>Бесплатно от 1500 ₽</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-2xl font-bold text-primary mb-4">Способы оплаты</h3>
+                        <ul class="space-y-3 text-gray-700 dark:text-gray-300">
+                            <li><i class="fas fa-money-bill-wave text-primary mr-2"></i>Наличными курьеру</li>
+                            <li><i class="fas fa-credit-card text-primary mr-2"></i>Банковской картой</li>
+                            <li><i class="fab fa-apple-pay text-primary mr-2"></i>Apple Pay / Google Pay</li>
+                            <li><i class="fas fa-mobile-alt text-primary mr-2"></i>Онлайн-перевод</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mt-8 p-4 bg-primary-light dark:bg-secondary rounded-lg">
+                    <p class="text-center text-primary-dark dark:text-white">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        Доставка осуществляется с 10:00 до 23:00 ежедневно
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer class="bg-primary-dark text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <img src="images/logo.jpg" alt="Brum" class="h-10 w-10 rounded-full">
+                        <span class="text-2xl font-bold">Brum</span>
+                    </div>
+                    <p class="text-gray-300">Доставка еды из лучших ресторанов</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Меню</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-300 hover:text-white transition">Главная</a></li>
+                        <li><a href="#restaurants" class="text-gray-300 hover:text-white transition">Рестораны</a></li>
+                        <li><a href="#promotions" class="text-gray-300 hover:text-white transition">Акции</a></li>
+                        <li><a href="#delivery" class="text-gray-300 hover:text-white transition">Доставка</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Аккаунт</h3>
+                    <ul class="space-y-3">
+                        <li><a href="pages/login.html" class="text-gray-300 hover:text-white transition">Вход</a></li>
+                        <li><a href="pages/register.html" class="text-gray-300 hover:text-white transition">Регистрация</a></li>
+                        <li><a href="pages/profile.html" class="text-gray-300 hover:text-white transition">Профиль</a></li>
+                        <li><a href="pages/busket.html" class="text-gray-300 hover:text-white transition">Корзина</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Brum. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Загрузка профиля
+        function loadProfileData() {
+            const userProfile = JSON.parse(localStorage.getItem('userProfile')) || {
+                username: 'Гость',
+                email: ''
+            };
+            document.getElementById('profileName').textContent = userProfile.username;
+        }
+        
+        // Информация о доставке
+        function showDeliveryInfo() {
+            alert('Бесплатная доставка при заказе от 1500 рублей. Действует для всех ресторанов.');
+        }
+        
+        // Информация о комбо
+        function showComboInfo() {
+            alert('Специальные комбо-меню доступны в каждом ресторане со скидкой до 25%.');
+        }
+        
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', loadProfileData);
+    </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль — Brum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/jpg" href="../images/logo.jpg">
+    <script src="../js/theme.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4E8742',
+                        'primary-dark': '#114807',
+                        'primary-light': '#9AC692',
+                    },
+                    fontFamily: {
+                        'mulish': ['Mulish', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .dark {
+            background-color: #0A2B04;
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+
+<body class="font-mulish min-h-screen bg-white text-black dark:bg-accent dark:text-white">
+    <!-- Шапка -->
+    <<header class="text-white py-6 shadow-lg sticky top-0 z-50" 
+        style="background: linear-gradient(135deg, #4E8742 0%,  #114807 100%);">
+        <nav class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <img src="../images/logo.jpg" alt="Brum" class="h-10 w-10 rounded-full object-cover">
+                <a href="../index.html" class="text-3xl font-bold tracking-wider">Brum</a>
+            </div>
+            <div class="flex items-center space-x-8">
+                <a href="../index.html" class="text-xl hover:text-primary-light transition">Главная</a>
+                <a href="login.html" class="text-xl hover:text-primary-light transition">Вход</a>
+                <a href="register.html" class="text-xl hover:text-primary-light transition">Регистрация</a>
+                <a href="busket.html" class="text-xl hover:text-primary-light transition">Корзина</a>
+                <button id="darkModeToggle" class="text-xl hover:text-primary-light transition">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Профиль -->
+    <main class="container mx-auto px-6 py-16">
+        <div class="max-w-2xl mx-auto">
+            <!-- Заголовок -->
+            <div class="text-center mb-8">
+                <a href="../index.html" class="inline-flex items-center text-primary hover:text-primary-light mb-6">
+                    <i class="fas fa-arrow-left mr-2"></i> На главную
+                </a>
+                <h1 class="text-4xl font-bold text-primary-dark dark:text-primary-light">Профиль</h1>
+            </div>
+            
+            <!-- Карточка профиля -->
+            <div class="bg-white dark:bg-primary-dark rounded-xl shadow-lg p-8">
+                <!-- Аватар -->
+                <div class="text-center mb-8">
+                    <div class="w-32 h-32 mx-auto bg-primary rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-user text-6xl text-white"></i>
+                    </div>
+                    <h2 id="profileNameDisplay" class="text-2xl font-bold mb-2">Гость</h2>
+                    <p id="profileEmailDisplay" class="text-gray-600 dark:text-gray-300">Не указано</p>
+                </div>
+                
+                <!-- Форма -->
+                <form id="profileForm" class="space-y-6">
+                    <div>
+                        <label class="block mb-2">Имя пользователя</label>
+                        <input type="text" id="profileUsername" 
+                            class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 
+                                   focus:outline-none focus:ring-2 focus:ring-primary dark:bg-gray-900" 
+                                   placeholder="Введите имя">
+                    </div>
+                    
+                    <div>
+                        <label class="block mb-2">Email</label>
+                        <input type="email" id="profileEmail" 
+                            class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 
+                                   focus:outline-none focus:ring-2 focus:ring-primary dark:bg-gray-900" 
+                                   placeholder="example@mail.ru">
+                    </div>
+                    
+                    <div>
+                        <label class="block mb-2">Телефон</label>
+                        <input type="tel" id="profilePhone" 
+                            class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 
+                                   focus:outline-none focus:ring-2 focus:ring-primary dark:bg-gray-900" 
+                                   placeholder="+7 (999) 123-45-67">
+                    </div>
+                    
+                    <div>
+                        <label class="block mb-2">Адрес доставки</label>
+                        <textarea id="profileAddress" rows="3"
+                            class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 
+                                   focus:outline-none focus:ring-2 focus:ring-primary dark:bg-gray-900" 
+                                   placeholder="Укажите адрес доставки"></textarea>
+                    </div>
+                    
+                    <!-- Кнопки -->
+                    <div class="flex gap-4 pt-4">
+                        <button type="button" id="saveProfileBtn" 
+                            class="flex-1 bg-primary text-white py-3 rounded-lg font-bold hover:bg-primary-dark transition">
+                            Сохранить
+                        </button>
+                        <button type="button" id="logoutBtn" 
+                            class="flex-1 bg-red-500 text-white py-3 rounded-lg font-bold hover:bg-red-600 transition">
+                            Выйти
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="bg-primary-dark text-white py-6 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2025 Brum. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Загрузка профиля
+        function loadProfileData() {
+            const userProfile = JSON.parse(localStorage.getItem('userProfile')) || {
+                username: 'Гость',
+                email: '',
+                phone: '',
+                address: ''
+            };
+            
+            document.getElementById('profileUsername').value = userProfile.username;
+            document.getElementById('profileEmail').value = userProfile.email;
+            document.getElementById('profilePhone').value = userProfile.phone || '';
+            document.getElementById('profileAddress').value = userProfile.address || '';
+            
+            document.getElementById('profileNameDisplay').textContent = userProfile.username;
+            document.getElementById('profileEmailDisplay').textContent = userProfile.email || 'Не указано';
+        }
+        
+        // Сохранение профиля
+        document.getElementById('saveProfileBtn').addEventListener('click', () => {
+            const username = document.getElementById('profileUsername').value || 'Гость';
+            const email = document.getElementById('profileEmail').value;
+            const phone = document.getElementById('profilePhone').value;
+            const address = document.getElementById('profileAddress').value;
+            
+            const profile = {
+                username: username,
+                email: email,
+                phone: phone,
+                address: address
+            };
+            
+            localStorage.setItem('userProfile', JSON.stringify(profile));
+            
+            // Обновляем отображение
+            document.getElementById('profileNameDisplay').textContent = username;
+            document.getElementById('profileEmailDisplay').textContent = email || 'Не указано';
+            
+            // Просто сохраняем без уведомления
+        });
+        
+        // Выход
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('userProfile');
+            window.location.href = '../index.html';
+        });
+        
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', loadProfileData);
+    </script>
+</body>
+</html>

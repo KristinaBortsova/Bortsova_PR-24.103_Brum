@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина — Brum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/jpg" href="../images/logo.jpg">
+    <script src="../js/theme.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4E8742',
+                        'primary-dark': '#114807',
+                        'primary-light': '#9AC692',
+                        'secondary': '#5D7958',
+                        'accent': '#0A2B04',
+                    },
+                    fontFamily: {
+                        'mulish': ['Mulish', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .dark {
+            background-color: #000000;
+            color: #FFFFFF;
+        }
+        
+        .dark .bg-primary {
+            background-color: #114807 !important;
+        }
+        
+        .dark .text-primary-dark {
+            color: #9AC692 !important;
+        }
+        
+        .dark .text-gray-600 {
+            color: #9AC692 !important;
+        }
+        
+        .dark .text-gray-300 {
+            color: #9AC692 !important;
+        }
+        
+        .dark .text-gray-400 {
+            color: #5D7958 !important;
+        }
+        
+        .dark .border-gray-200 {
+            border-color: #333333 !important;
+        }
+        
+        .dark .border-gray-700 {
+            border-color: #333333 !important;
+        }
+    </style>
+</head>
+
+<body class="font-mulish min-h-screen bg-white text-black dark:bg-black dark:text-white">
+    <!-- ШАПКА -->
+    <header class="text-white py-6 shadow-lg sticky top-0 z-50" 
+        style="background: linear-gradient(135deg, #4E8742 0%,  #114807 100%);">
+        <nav class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <img src="../images/logo.jpg" alt="Brum" class="h-10 w-10 rounded-full object-cover">
+                <a href="../index.html" class="text-3xl font-bold tracking-wider">Brum</a>
+            </div>
+            <div class="flex items-center space-x-8">
+                <a href="../index.html" class="text-xl hover:text-primary-light transition-colors">Главная</a>
+                <a href="login.html" class="text-xl hover:text-primary-light transition-colors">Вход</a>
+                <a href="register.html" class="text-xl hover:text-primary-light transition-colors">Регистрация</a>
+                <a href="bucket.html" class="text-xl hover:text-primary-light transition-colors">Корзина</a>
+                
+                <!-- Кнопка темы -->
+                <button id="darkModeToggle" class="text-xl hover:text-primary-light transition-colors">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- КОРЗИНА -->
+    <main class="container mx-auto px-6 py-16">
+        <!-- Заголовок -->
+        <div class="mb-8">
+            <a href="../index.html" class="inline-flex items-center text-primary hover:text-primary-dark dark:hover:text-primary-light mb-4">
+                <i class="fas fa-arrow-left mr-2"></i> На главную
+            </a>
+            <h1 class="text-4xl font-bold text-primary-dark dark:text-primary-light">Корзина заказов</h1>
+        </div>
+        
+        <!-- Содержимое корзины -->
+        <div id="cartContent" class="max-w-4xl mx-auto">
+            <!-- Товары -->
+            <div class="bg-white dark:bg-gray-900 rounded-xl shadow-lg p-6 mb-6">
+                <!-- Товар 1: Чизбургер -->
+                <div class="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 pb-4 mb-4">
+                    <div class="flex items-center">
+                        <!-- Изображение товара -->
+                        <img src="../images/burger-item.jpg" alt="Чизбургер" 
+                             class="w-24 h-24 rounded-lg object-cover mr-6"
+                             onerror="this.onerror=null; this.src='https://placehold.co/200x200/4E8742/FFFFFF?text=Чизбургер'; this.className='w-24 h-24 rounded-lg object-cover mr-6'">
+                        <div>
+                            <h3 class="text-xl font-bold">Чизбургер</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Вкусно и точка</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">250 ₽ за шт.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-6">
+                        <div class="flex items-center space-x-3">
+                            <button onclick="updateQuantity(0, -1)" class="w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-minus text-sm"></i>
+                            </button>
+                            <span id="quantity-0" class="font-bold text-lg w-8 text-center">1</span>
+                            <button onclick="updateQuantity(0, 1)" class="w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-plus text-sm"></i>
+                            </button>
+                        </div>
+                        <div class="text-right">
+                            <p id="price-0" class="text-2xl font-bold">250 ₽</p>
+                        </div>
+                        <button onclick="removeItem(0)" class="text-red-500 hover:text-red-700 text-xl">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Товар 2: Ролл Филадельфия -->
+                <div class="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 pb-4 mb-4">
+                    <div class="flex items-center">
+                        <!-- Изображение товара -->
+                        <img src="../images/sushi-item.jpg" alt="Ролл Филадельфия" 
+                             class="w-24 h-24 rounded-lg object-cover mr-6"
+                             onerror="this.onerror=null; this.src='https://placehold.co/200x200/114807/FFFFFF?text=Ролл'; this.className='w-24 h-24 rounded-lg object-cover mr-6'">
+                        <div>
+                            <h3 class="text-xl font-bold">Ролл Филадельфия</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Достоевский</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">450 ₽ за шт.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-6">
+                        <div class="flex items-center space-x-3">
+                            <button onclick="updateQuantity(1, -1)" class="w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-minus text-sm"></i>
+                            </button>
+                            <span id="quantity-1" class="font-bold text-lg w-8 text-center">2</span>
+                            <button onclick="updateQuantity(1, 1)" class="w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-plus text-sm"></i>
+                            </button>
+                        </div>
+                        <div class="text-right">
+                            <p id="price-1" class="text-2xl font-bold">900 ₽</p>
+                        </div>
+                        <button onclick="removeItem(1)" class="text-red-500 hover:text-red-700 text-xl">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Товар 3: Курица гриль -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <!-- Изображение товара -->
+                        <img src="../images/chicken-item.jpg" alt="Курица гриль" 
+                             class="w-24 h-24 rounded-lg object-cover mr-6"
+                             onerror="this.onerror=null; this.src='https://placehold.co/200x200/5D7958/FFFFFF?text=Курица'; this.className='w-24 h-24 rounded-lg object-cover mr-6'">
+                        <div>
+                            <h3 class="text-xl font-bold">Курица гриль</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Rostic's</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">420 ₽ за шт.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-6">
+                        <div class="flex items-center space-x-3">
+                            <button onclick="updateQuantity(2, -1)" class="w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-minus text-sm"></i>
+                            </button>
+                            <span id="quantity-2" class="font-bold text-lg w-8 text-center">1</span>
+                            <button onclick="updateQuantity(2, 1)" class="w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-plus text-sm"></i>
+                            </button>
+                        </div>
+                        <div class="text-right">
+                            <p id="price-2" class="text-2xl font-bold">420 ₽</p>
+                        </div>
+                        <button onclick="removeItem(2)" class="text-red-500 hover:text-red-700 text-xl">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Итоги -->
+            <div id="checkoutSection" class="bg-white dark:bg-gray-900 rounded-xl shadow-lg p-6 mb-8">
+                <h2 class="text-2xl font-bold mb-6">Детали заказа</h2>
+                
+                <div class="space-y-4 mb-6">
+                    <div class="flex justify-between">
+                        <span>Товары:</span>
+                        <span id="subtotal" class="font-bold">1570 ₽</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Доставка:</span>
+                        <span id="delivery" class="font-bold">150 ₽</span>
+                    </div>
+                    <div class="flex justify-between border-t border-gray-300 dark:border-gray-700 pt-4">
+                        <span class="text-xl font-bold">Итого:</span>
+                        <span id="total" class="text-2xl font-bold text-primary">1720 ₽</span>
+                    </div>
+                </div>
+                
+                <button id="checkoutBtn" 
+                    class="w-full bg-primary text-white py-4 rounded-lg font-bold text-xl hover:bg-primary-dark transition">
+                    Оформить заказ
+                </button>
+                
+                <p class="text-center text-gray-500 dark:text-gray-400 mt-4 text-sm">
+                    Нажимая кнопку, вы соглашаетесь с условиями доставки
+                </p>
+            </div>
+        </div>
+        
+        <!-- Пустая корзина (скрыта по умолчанию) -->
+        <div id="emptyCart" class="hidden text-center py-16">
+            <div class="text-6xl text-primary mb-6">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4 text-primary-dark dark:text-primary-light">Корзина пуста</h3>
+            <p class="text-gray-600 dark:text-gray-300 mb-8">Добавьте товары из ресторанов</p>
+            <a href="../index.html" 
+               class="inline-block bg-primary text-white px-8 py-3 rounded-lg font-bold hover:bg-primary-dark transition">
+                Выбрать ресторан
+            </a>
+        </div>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="bg-primary-dark text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <img src="../images/logo.jpg" alt="Brum" class="h-8 w-8 rounded-full object-cover">
+                    <span class="text-xl font-bold">Brum</span>
+                </div>
+                <div class="text-sm">
+                    <p>&copy; 2025 Brum. Все права защищены.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="../index.html" class="hover:text-primary-light transition">Главная</a>
+                    <a href="login.html" class="hover:text-primary-light transition">Вход</a>
+                    <a href="register.html" class="hover:text-primary-light transition">Регистрация</a>
+                    <a href="bucket.html" class="hover:text-primary-light transition">Корзина</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript для корзины -->
+    <script>
+        // Данные корзины
+        let cartItems = [
+            { id: 0, name: 'Чизбургер', restaurant: 'Вкусно и точка', price: 250, quantity: 1 },
+            { id: 1, name: 'Ролл Филадельфия', restaurant: 'Достоевский', price: 450, quantity: 2 },
+            { id: 2, name: 'Курица гриль', restaurant: 'Rostic\'s', price: 420, quantity: 1 }
+        ];
+        
+        // Обновление количества
+        function updateQuantity(itemId, change) {
+            // Находим товар по ID
+            const itemIndex = cartItems.findIndex(item => item.id === itemId);
+            
+            if (itemIndex !== -1) {
+                cartItems[itemIndex].quantity += change;
+                
+                // Минимальное количество 1
+                if (cartItems[itemIndex].quantity < 1) {
+                    cartItems[itemIndex].quantity = 1;
+                }
+                
+                updateCartDisplay();
+            }
+        }
+        
+        // Удаление товара
+        function removeItem(itemId) {
+            // Удаляем товар по ID
+            cartItems = cartItems.filter(item => item.id !== itemId);
+            
+            // Обновляем ID оставшихся товаров
+            cartItems.forEach((item, index) => {
+                item.id = index;
+            });
+            
+            updateCartDisplay();
+        }
+        
+        // Обновление отображения корзины
+        function updateCartDisplay() {
+            const cartContent = document.getElementById('cartContent');
+            const emptyCart = document.getElementById('emptyCart');
+            const checkoutSection = document.getElementById('checkoutSection');
+            
+            // Проверяем пустая ли корзина
+            if (cartItems.length === 0) {
+                cartContent.classList.add('hidden');
+                emptyCart.classList.remove('hidden');
+                checkoutSection.classList.add('hidden');
+                return;
+            }
+            
+            // Показываем корзину с товарами
+            cartContent.classList.remove('hidden');
+            emptyCart.classList.add('hidden');
+            checkoutSection.classList.remove('hidden');
+            
+            let subtotal = 0;
+            
+            // Обновляем каждый товар
+            cartItems.forEach(item => {
+                const quantityElement = document.getElementById(`quantity-${item.id}`);
+                const priceElement = document.getElementById(`price-${item.id}`);
+                
+                if (quantityElement) {
+                    quantityElement.textContent = item.quantity;
+                }
+                
+                if (priceElement) {
+                    const itemTotal = item.price * item.quantity;
+                    priceElement.textContent = itemTotal + ' ₽';
+                    subtotal += itemTotal;
+                }
+            });
+            
+            // Обновляем итоги
+            const delivery = 150;
+            const total = subtotal + delivery;
+            
+            document.getElementById('subtotal').textContent = subtotal + ' ₽';
+            document.getElementById('delivery').textContent = delivery + ' ₽';
+            document.getElementById('total').textContent = total + ' ₽';
+        }
+        
+        // Оформление заказа
+        document.getElementById('checkoutBtn').addEventListener('click', function() {
+            if (cartItems.length === 0) {
+                return;
+            }
+            
+            // Имитация оформления заказа
+            alert('Заказ оформлен! Спасибо за покупку.');
+            cartItems = [];
+            updateCartDisplay();
+        });
+        
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartDisplay();
+            
+            // Отладочная информация
+            console.log('Корзина загружена. Товаров:', cartItems.length);
+        });
+    </script>
+</body>
+</html>
